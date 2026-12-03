@@ -30,6 +30,7 @@
         <nav aria-label="Разделы сайта">
           <ul class="nav-list">
             <li><a href="#about">О компании</a></li>
+            <li><a href="#catalog">Каталог</a></li>
             <li><a href="#applications">Применение</a></li>
             <li><a href="#contact">Заявка</a></li>
           </ul>
@@ -74,6 +75,32 @@
         </div>
       </section>
 
+      <section class="catalog section" id="catalog" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <div class="catalog-panel">
+            <div class="catalog-copy">
+              <h2 id="catalog-title">Каталог светильников Belintegra</h2>
+              <p>Модели, технические характеристики и варианты установки.</p>
+              <div class="catalog-actions">
+                <a class="button" href="./assets/BELINTEGRA_Lighting.pdf" target="_blank" rel="noopener">
+                  Открыть каталог <span aria-hidden="true">↗</span>
+                </a>
+                <a class="catalog-download" href="./assets/BELINTEGRA_Lighting.pdf" download>Скачать PDF</a>
+              </div>
+              <p class="catalog-file-info">PDF · 21 МБ</p>
+            </div>
+            <img
+              class="catalog-cover"
+              src="./assets/belintegra-catalog-cover.webp"
+              width="520"
+              height="724"
+              loading="lazy"
+              alt="Обложка каталога светильников Belintegra"
+            />
+          </div>
+        </div>
+      </section>
+
       <section class="applications section" id="applications" aria-labelledby="applications-title">
         <div class="wrap">
           <h2 id="applications-title">Где применяют светильники</h2>
@@ -81,52 +108,342 @@
             <ul class="application-grid" role="list">
               <li class="application-card">
                 <img
-                  src="./assets/office.webp"
-                  width="512"
-                  height="512"
+                  src="./assets/projects/dzhazzz-trade-office.jpg"
+                  width="1500"
+                  height="1001"
                   loading="lazy"
-                  alt="Линейные светильники над столами в открытом офисе"
+                  alt="Линейные светильники над рабочими столами в офисе «Джаззз Трейд»"
                 />
                 <h3>Офис</h3>
-                <p>Рабочие места, переговорные и общие зоны.</p>
+                <p>Офис «Джаззз Трейд», Минск.</p>
               </li>
               <li class="application-card">
                 <img
-                  src="./assets/retail.webp"
-                  width="512"
-                  height="512"
+                  src="./assets/projects/green-minsk.jpg"
+                  width="1100"
+                  height="701"
                   loading="lazy"
-                  alt="Потолочные светильники в торговом зале"
+                  alt="Освещение торгового зала супермаркета GREEN"
                 />
                 <h3>Магазин</h3>
-                <p>Торговые залы и витрины.</p>
+                <p>Супермаркет GREEN, Минск.</p>
               </li>
               <li class="application-card">
                 <img
-                  src="./assets/warehouse.webp"
-                  width="512"
-                  height="512"
+                  src="./assets/projects/leroy-merlin-warehouse.jpg"
+                  width="2000"
+                  height="1333"
                   loading="lazy"
-                  alt="Ряды светильников над проходами между стеллажами"
+                  alt="Светильники над стеллажами распределительного центра Leroy Merlin"
                 />
                 <h3>Склад</h3>
-                <p>Проходы между стеллажами и зоны комплектации.</p>
+                <p>Распределительный центр Leroy Merlin.</p>
               </li>
               <li class="application-card">
                 <img
-                  src="./assets/production.webp"
-                  width="512"
-                  height="512"
+                  src="./assets/projects/belgee-factory.jpg"
+                  width="1920"
+                  height="1282"
                   loading="lazy"
-                  alt="Подвесные светильники над оборудованием в цехе"
+                  alt="Освещение автомобильного цеха завода «БЕЛДЖИ»"
                 />
                 <h3>Производство</h3>
-                <p>Цеха и рабочие участки.</p>
+                <p>Цех завода «БЕЛДЖИ».</p>
               </li>
             </ul>
-            <figcaption>Иллюстрации применения</figcaption>
+            <figcaption>Фотографии из портфолио Belintegra</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="works section" id="works" aria-labelledby="works-title">
+        <div class="wrap">
+          <h2 id="works-title">Работы</h2>
+          <div class="works-carousel" role="group" aria-roledescription="карусель" aria-labelledby="works-title">
+            <div class="works-controls" hidden>
+              <button class="work-arrow" type="button" aria-label="Предыдущий проект" aria-controls="works-rail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+              <button class="work-arrow" type="button" aria-label="Следующий проект" aria-controls="works-rail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+            </div>
+            <div class="works-rail" id="works-rail" role="group" aria-label="Слайды проектов" tabindex="0">
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/madcar.jpg"
+                  width="1000"
+                  height="668"
+                  loading="lazy"
+                  alt="Автомобиль под световыми линиями в студии MADCAR.BY"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/avtosalony/madcar.by.html">MADCAR.BY</a>
+                  </h3>
+                  <p>Детейлинг-студия · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/magnum-khan-shatyr.jpg"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                  alt="Фасад ТРЦ «Хан Шатыр» с вечерней подсветкой"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/magnum-set-magazinov-rk/magnum-han-shatyr-g.-nur-sultan-prospekt-tran-37-trc-han-shatyr.html">Magnum, ТРЦ «Хан Шатыр»</a>
+                  </h3>
+                  <p>Гипермаркет, Астана · Проект Belintegra</p>
+                  <small class="work-credit">Фото Chen Du / The CD Box</small>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/belgee-factory.jpg"
+                  width="1920"
+                  height="1282"
+                  loading="lazy"
+                  alt="Ряды автомобилей и потолочные светильники в цехе БЕЛДЖИ"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/szao-beldzhi-rb-35-j-km.-minskaya-obl/proizvodstvennye-pomeshheniya.html">Завод «БЕЛДЖИ»</a>
+                  </h3>
+                  <p>Производственный цех · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/21vek-warehouse.jpg"
+                  width="1331"
+                  height="951"
+                  loading="lazy"
+                  alt="Синие стеллажи складского мезонина под потолочными светильниками"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/sklady-rb/21vek.by.html">Склад «21 Век»</a>
+                  </h3>
+                  <p>Склад онлайн-гипермаркета · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/uskhod-metro.jpg"
+                  width="1092"
+                  height="687"
+                  loading="lazy"
+                  alt="Платформа станции метро «Усход» с подсветкой сводов"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/transport-infrastructure/st.-metro-vostok.html">Станция метро «Усход»</a>
+                  </h3>
+                  <p>Транспортная инфраструктура, Минск · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/leroy-merlin-warehouse.jpg"
+                  width="2000"
+                  height="1333"
+                  loading="lazy"
+                  alt="Зелёные стеллажи и потолочные светильники распределительного центра"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/sklady-rf/sklad-leroy-merlin-rf-moskovskaya-oblast-rc-severnaya-zvezda.html">Склад Leroy Merlin</a>
+                  </h3>
+                  <p>Распределительный центр · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/green-minsk.jpg"
+                  width="1100"
+                  height="701"
+                  loading="lazy"
+                  alt="Светильники над торговыми рядами супермаркета GREEN"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/green-set-magazinov-rb/green-rb-g.minsk-partizanskij-prosp.-182.html">GREEN</a>
+                  </h3>
+                  <p>Супермаркет, Минск · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/kristall-gomel.jpg"
+                  width="1500"
+                  height="1001"
+                  loading="lazy"
+                  alt="Освещение внутри торгово-развлекательного центра «КРИСТАLL»"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/torgovye-centry/trc-kristall-rb-g.-gomel-ul.-ilicha-333.html">ТРЦ «КРИСТАLL»</a>
+                  </h3>
+                  <p>Торгово-развлекательный центр, Гомель · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/wine-spirits-meat-house.jpg"
+                  width="1920"
+                  height="1282"
+                  loading="lazy"
+                  alt="Освещённый торговый зал WINE &amp; SPIRITS и MEAT HOUSE"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/magaziny/wine-and-spirits-i-meat-house.html">WINE &amp; SPIRITS и MEAT HOUSE</a>
+                  </h3>
+                  <p>Торговый зал · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/gippo-minsk.jpg"
+                  width="1000"
+                  height="563"
+                  loading="lazy"
+                  alt="Вывеска «ГИППО» на зелёной стене супермаркета"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/gippo-set-magazinov-rb/gippo-g.-minsk-ul.-asanalieva-401.html">ГИППО</a>
+                  </h3>
+                  <p>Супермаркет, Минск · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/belexpo.jpg"
+                  width="1080"
+                  height="468"
+                  loading="lazy"
+                  alt="Фасад Международного выставочного центра BELEXPO"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/administrativnye-zdaniya/belexpo.html">BELEXPO</a>
+                  </h3>
+                  <p>Международный выставочный центр · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/n3-plaza.jpg"
+                  width="1414"
+                  height="862"
+                  loading="lazy"
+                  alt="Подсвеченный фасад торгового центра N3 PLAZA"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/torgovye-centry/n3-plaza-tc-rb-g.-soligorsk-ul.-kolcevaya-d.4.html">N3 PLAZA</a>
+                  </h3>
+                  <p>Торговый центр, Солигорск · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img
+                  src="./assets/projects/barvikha.jpg"
+                  width="1080"
+                  height="468"
+                  loading="lazy"
+                  alt="Линейные светильники на потолке автомойки BARVIKHA"
+                />
+                <figcaption class="work-caption">
+                  <h3>
+                    <a href="https://www.belintegra.by/portfolio/avtosalony/barvikha.html">BARVIKHA</a>
+                  </h3>
+                  <p>Автомойка · Проект Belintegra</p>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="works-status" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="brands" id="brands" aria-labelledby="brands-title">
+        <div class="wrap">
+          <h2 id="brands-title">Наши Партнеры </h2>
+        </div>
+        <ul class="brands-strip" id="brands-strip" role="list" aria-labelledby="brands-title" tabindex="0">
+          <li><img src="./assets/brands/5_element.png" width="99" height="60" loading="lazy" alt="5 элемент" /></li>
+          <li><img src="./assets/brands/alians.png" width="207" height="60" loading="lazy" alt="Альянс Кабель" /></li>
+          <li><img src="./assets/brands/almi.png" width="125" height="60" loading="lazy" alt="АЛМИ" /></li>
+          <li><img src="./assets/brands/ami.png" width="141" height="60" loading="lazy" alt="AMI Mebel" /></li>
+          <li><img src="./assets/brands/atlant.png" width="91" height="60" loading="lazy" alt="АТЛАНТ" /></li>
+          <li><img src="./assets/brands/belarus.png" width="170" height="60" loading="lazy" alt="BELARUS" /></li>
+          <li><img src="./assets/brands/belaz.png" width="167" height="60" loading="lazy" alt="БЕЛАЗ" /></li>
+          <li><img src="./assets/brands/belkaliy.png" width="68" height="60" loading="lazy" alt="Беларуськалий" /></li>
+          <li><img src="./assets/brands/bigz.png" width="128" height="60" loading="lazy" alt="BIGZZ" /></li>
+          <li><img src="./assets/brands/bmw.png" width="77" height="60" loading="lazy" alt="BMW" /></li>
+          <li><img src="./assets/brands/bmz.png" width="78" height="60" loading="lazy" alt="Белорусский металлургический завод" /></li>
+          <li><img src="./assets/brands/bsh.png" width="113" height="60" loading="lazy" alt="BSH" /></li>
+          <li><img src="./assets/brands/21vek.png" width="141" height="60" loading="lazy" alt="21vek.by" /></li>
+          <li><img src="./assets/brands/detsky_mir.png" width="142" height="60" loading="lazy" alt="Детский мир" /></li>
+          <li><img src="./assets/brands/diamond.png" width="128" height="60" loading="lazy" alt="Diamond City" /></li>
+          <li><img src="./assets/brands/dixi.png" width="90" height="60" loading="lazy" alt="Дикси" /></li>
+          <li><img src="./assets/brands/dobronom.png" width="118" height="60" loading="lazy" alt="Доброном" /></li>
+          <li><img src="./assets/brands/elektrosila.png" width="160" height="60" loading="lazy" alt="Электросила" /></li>
+          <li><img src="./assets/brands/eldorado.png" width="153" height="60" loading="lazy" alt="Эльдорадо" /></li>
+          <li><img src="./assets/brands/elema.png" width="137" height="60" loading="lazy" alt="Элема" /></li>
+          <li><img src="./assets/brands/evroopt.png" width="163" height="60" loading="lazy" alt="Евроопт" /></li>
+          <li><img src="./assets/brands/familia.png" width="126" height="60" loading="lazy" alt="Familia" /></li>
+          <li><img src="./assets/brands/fixmarket.png" width="139" height="60" loading="lazy" alt="FIXmarket" /></li>
+          <li><img src="./assets/brands/geely.png" width="97" height="60" loading="lazy" alt="Geely" /></li>
+          <li><img src="./assets/brands/gippo.png" width="138" height="60" loading="lazy" alt="ГИППО" /></li>
+          <li><img src="./assets/brands/gomselmash.png" width="189" height="60" loading="lazy" alt="Гомсельмаш" /></li>
+          <li><img src="./assets/brands/gradient.png" width="89" height="60" loading="lazy" alt="Градиент" /></li>
+          <li><img src="./assets/brands/green.png" width="108" height="60" loading="lazy" alt="GREEN" /></li>
+          <li><img src="./assets/brands/ikea.png" width="124" height="60" loading="lazy" alt="IKEA" /></li>
+          <li><img src="./assets/brands/ilmax.png" width="112" height="60" loading="lazy" alt="ilmax" /></li>
+          <li><img src="./assets/brands/jysk.png" width="97" height="60" loading="lazy" alt="JYSK" /></li>
+          <li><img src="./assets/brands/korona.png" width="78" height="60" loading="lazy" alt="Корона" /></li>
+          <li><img src="./assets/brands/lamoda.png" width="144" height="60" loading="lazy" alt="Lamoda" /></li>
+          <li><img src="./assets/brands/lenta.png" width="144" height="60" loading="lazy" alt="Лента" /></li>
+          <li><img src="./assets/brands/leroy_merlin.png" width="96" height="60" loading="lazy" alt="Leroy Merlin" /></li>
+          <li><img src="./assets/brands/magnit.png" width="154" height="60" loading="lazy" alt="Магнит" /></li>
+          <li><img src="./assets/brands/martinn.png" width="71" height="60" loading="lazy" alt="Mart Inn" /></li>
+          <li><img src="./assets/brands/metro.png" width="74" height="60" loading="lazy" alt="Минский метрополитен" /></li>
+          <li><img src="./assets/brands/mile.png" width="105" height="60" loading="lazy" alt="MILE" /></li>
+          <li><img src="./assets/brands/mishel.png" width="73" height="60" loading="lazy" alt="Мишель и К" /></li>
+          <li><img src="./assets/brands/mobis.png" width="117" height="60" loading="lazy" alt="MOBIS" /></li>
+          <li><img src="./assets/brands/motorland.png" width="163" height="60" loading="lazy" alt="Motorland" /></li>
+          <li><img src="./assets/brands/ofismag.png" width="172" height="60" loading="lazy" alt="Офисмаг" /></li>
+          <li><img src="./assets/brands/okey.png" width="138" height="60" loading="lazy" alt="О’КЕЙ" /></li>
+          <li><img src="./assets/brands/ostin.png" width="130" height="60" loading="lazy" alt="O’STIN" /></li>
+          <li><img src="./assets/brands/ozon.png" width="127" height="60" loading="lazy" alt="Ozon" /></li>
+          <li><img src="./assets/brands/perekrestok.png" width="110" height="60" loading="lazy" alt="Перекрёсток" /></li>
+          <li><img src="./assets/brands/post_rf.png" width="142" height="60" loading="lazy" alt="Почта России" /></li>
+          <li><img src="./assets/brands/pyaterochka.png" width="184" height="60" loading="lazy" alt="Пятёрочка" /></li>
+          <li><img src="./assets/brands/santabremor.png" width="109" height="60" loading="lazy" alt="Санта Бремор" /></li>
+          <li><img src="./assets/brands/sosedi.png" width="140" height="60" loading="lazy" alt="Соседи" /></li>
+          <li><img src="./assets/brands/spar.png" width="149" height="60" loading="lazy" alt="SPAR" /></li>
+          <li><img src="./assets/brands/steklo.png" width="109" height="60" loading="lazy" alt="Полоцк-Стекловолокно" /></li>
+          <li><img src="./assets/brands/toyota.png" width="95" height="60" loading="lazy" alt="Toyota" /></li>
+          <li><img src="./assets/brands/ural_mineral.png" width="174" height="60" loading="lazy" alt="Уральские минералы" /></li>
+          <li><img src="./assets/brands/verny.png" width="134" height="60" loading="lazy" alt="Верный" /></li>
+          <li><img src="./assets/brands/vill.png" width="137" height="60" loading="lazy" alt="ВкусВилл" /></li>
+          <li><img src="./assets/brands/vitalur.png" width="97" height="60" loading="lazy" alt="Виталюр" /></li>
+          <li><img src="./assets/brands/volat-1.png" width="145" height="60" loading="lazy" alt="Volat" /></li>
+          <li><img src="./assets/brands/vse_instrumenty.png" width="107" height="60" loading="lazy" alt="ВсеИнструменты.ру" /></li>
+          <li><img src="./assets/brands/x5.png" width="148" height="60" loading="lazy" alt="X5 Group" /></li>
+          <li><img src="./assets/brands/ya_mar.png" width="121" height="60" loading="lazy" alt="Яндекс Маркет" /></li>
+          <li><img src="./assets/brands/york.png" width="124" height="60" loading="lazy" alt="YORK" /></li>
+        </ul>
       </section>
 
       <section class="section" id="contact" aria-labelledby="contact-title">

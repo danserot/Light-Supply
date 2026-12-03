@@ -270,6 +270,55 @@ fieldset:disabled .button {
   aspect-ratio: 2.4;
 }
 
+.catalog-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 96px);
+  padding: clamp(24px, 6vw, 76px);
+  background: var(--limestone);
+}
+
+.catalog-copy p {
+  max-width: 44ch;
+  margin-top: 16px;
+  color: var(--ink-muted);
+}
+
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+
+.catalog-download {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.catalog-download:hover {
+  color: var(--focus-color);
+}
+
+.catalog-copy .catalog-file-info {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.catalog-cover {
+  display: block;
+  width: min(100%, 224px);
+  height: auto;
+  justify-self: center;
+  box-shadow: 0 8px 24px #1b251d30;
+}
+
 figcaption {
   margin-top: 12px;
   color: var(--ink-muted);
@@ -290,7 +339,9 @@ figcaption {
 }
 
 .application-card img {
-  aspect-ratio: 1.75;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--limestone);
 }
 
 .application-card h3 {
@@ -309,6 +360,226 @@ figcaption {
 
 .application-figure figcaption {
   margin-top: 24px;
+}
+
+.works {
+  padding-bottom: 0;
+}
+
+.works h2 {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.works-carousel {
+  --work-gap: clamp(8px, 1.4vw, 20px);
+  --work-peek: clamp(22px, 10vw, 148px);
+  position: relative;
+}
+
+.works-rail {
+  display: flex;
+  gap: var(--work-gap);
+  overflow-x: auto;
+  padding-inline: var(--work-peek);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.work-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: var(--graphite);
+  color: var(--warm-white);
+}
+
+.work-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.work-slide img[src$="/magnum-khan-shatyr.jpg"] {
+  object-position: center 38%;
+}
+
+.work-caption {
+  position: absolute;
+  inset: auto auto 0 0;
+  max-width: calc(100% - 24px);
+  isolation: isolate;
+  margin: 0;
+  padding: clamp(32px, 6vw, 80px) clamp(36px, 6vw, 80px) clamp(12px, 2vw, 28px) clamp(16px, 3vw, 40px);
+  color: var(--warm-white);
+}
+
+.work-caption::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #181b17f5, #181b17c9 54%, transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - clamp(16px, 4vw, 56px)), transparent);
+  content: "";
+}
+
+.work-caption h3 {
+  font-size: clamp(19px, 3vw, 40px);
+  font-weight: 550;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.work-caption a {
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+}
+
+.work-caption a:hover {
+  text-decoration: underline;
+}
+
+.work-caption a:focus-visible {
+  outline-color: var(--amber);
+}
+
+.work-caption p {
+  margin-top: 4px;
+  color: #f2ede1;
+  font-size: clamp(12px, 1.25vw, 15px);
+  line-height: 1.45;
+}
+
+.work-credit {
+  display: block;
+  margin-top: 2px;
+  color: #f2ede1;
+  font-size: 11px;
+}
+
+.works-carousel.is-enhanced .work-slide:not(.is-current) img {
+  opacity: 0.48;
+}
+
+.works-carousel.is-enhanced .work-slide:not(.is-current) .work-caption {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.works-controls {
+  position: absolute;
+  z-index: 1;
+  inset: 0 clamp(4px, 3.8vw, 56px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.works-controls[hidden] {
+  display: none;
+}
+
+.work-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d8d2c6;
+  background: var(--warm-white);
+  color: var(--graphite);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 160ms ease;
+}
+
+.work-arrow:hover,
+.work-arrow:active {
+  background: var(--amber);
+}
+
+.work-arrow:focus-visible {
+  outline-offset: 2px;
+  outline-color: var(--graphite);
+  box-shadow: 0 0 0 4px var(--warm-white);
+}
+
+.works-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.brands {
+  padding-block: clamp(32px, 4.2vw, 60px);
+  border-bottom: 1px solid #ddd8cd;
+}
+
+.brands h2 {
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.brands-strip {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.brands-strip:focus-visible {
+  outline-offset: -2px;
+}
+
+.brands-strip.is-dragging {
+  cursor: grabbing;
+}
+
+.brands-strip li {
+  display: grid;
+  flex: 0 0 max(114px, calc((100% - 80px) / 4));
+  min-height: 72px;
+  place-items: center;
+  padding-inline: 12px;
+}
+
+.brands-strip img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60px;
+  filter: grayscale(1);
+  opacity: 0.5;
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+
+.brands-strip li:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@media (min-width: 1280px) {
+  .brands-strip li {
+    flex-basis: calc(100% / 9);
+  }
 }
 
 .contact-copy p {
@@ -413,7 +684,8 @@ figcaption {
   }
 
   .section-intro,
-  .contact-layout {
+  .contact-layout,
+  .catalog-panel {
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -433,6 +705,14 @@ figcaption {
 }
 
 @media (max-width: 520px) {
+  .nav-list {
+    column-gap: 12px;
+  }
+
+  .nav-list a {
+    font-size: 13px;
+  }
+
   .hero-actions {
     flex-direction: column;
     align-items: flex-start;
@@ -442,8 +722,22 @@ figcaption {
     grid-template-columns: 1fr;
   }
 
-  .application-card img {
-    aspect-ratio: 1.5;
+  .works-carousel {
+    --work-peek: 22px;
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .works-controls {
+    inset-block-end: 30%;
+    inset-inline: 6px;
+  }
+
+  .work-slide img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .brands-strip li {
+    flex-basis: max(132px, calc(100% - 136px));
   }
 }
 
@@ -455,8 +749,14 @@ figcaption {
 
 @media (prefers-reduced-motion: reduce) {
   .button,
+  .brands-strip img,
+  .work-arrow,
   .nav-list a,
   .text-link {
     transition: none;
+  }
+
+  .brands-strip .brand-repeat {
+    display: none;
   }
 }
