@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#222621" />
+    <meta
+      name="description"
+      content="Light Supply, Атырау. Поставка светильников Belintegra для офисов, магазинов, складов и производственных объектов."
+    />
+    <title>Light Supply — поставка светильников Belintegra</title>
+    <link rel="icon" href="./assets/logo-symbol.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./light-supply-variant.css" />
+    <script src="./light-supply-variant.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-layout">
+        <a class="brand" href="#top">
+          <img src="./assets/logo-symbol-light.svg" width="30" height="30" alt="" />
+          <span>LIGHT SUPPLY</span>
+        </a>
+        <nav aria-label="Разделы сайта">
+          <ul class="nav-list">
+            <li><a href="#about">О компании</a></li>
+            <li><a href="#applications">Применение</a></li>
+            <li><a href="#contact">Заявка</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-content">
+          <h1 id="hero-title">Поставка светильников <span>Belintegra</span></h1>
+          <p class="hero-copy">
+            Освещение для офисов, магазинов, складов и производства
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">
+              Запросить предложение <span aria-hidden="true">→</span>
+            </a>
+            <a class="text-link" href="#applications">
+              Где применяются <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 id="about-title">О компании</h2>
+            <p>ТОО «Light Supply» поставляет светильники Belintegra для коммерческих и промышленных объектов.</p>
+          </div>
+          <figure class="product-figure">
+            <img
+              src="./assets/fixture.webp"
+              width="512"
+              height="512"
+              loading="lazy"
+              alt="Крупный план светодиодов и оптики линейного светильника"
+            />
+            <figcaption>Иллюстрация корпуса и оптики светильника</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="applications section" id="applications" aria-labelledby="applications-title">
+        <div class="wrap">
+          <h2 id="applications-title">Где применяют светильники</h2>
+          <figure class="application-figure">
+            <ul class="application-grid" role="list">
+              <li class="application-card">
+                <img
+                  src="./assets/office.webp"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  alt="Линейные светильники над столами в открытом офисе"
+                />
+                <h3>Офис</h3>
+                <p>Рабочие места, переговорные и общие зоны.</p>
+              </li>
+              <li class="application-card">
+                <img
+                  src="./assets/retail.webp"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  alt="Потолочные светильники в торговом зале"
+                />
+                <h3>Магазин</h3>
+                <p>Торговые залы и витрины.</p>
+              </li>
+              <li class="application-card">
+                <img
+                  src="./assets/warehouse.webp"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  alt="Ряды светильников над проходами между стеллажами"
+                />
+                <h3>Склад</h3>
+                <p>Проходы между стеллажами и зоны комплектации.</p>
+              </li>
+              <li class="application-card">
+                <img
+                  src="./assets/production.webp"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                  alt="Подвесные светильники над оборудованием в цехе"
+                />
+                <h3>Производство</h3>
+                <p>Цеха и рабочие участки.</p>
+              </li>
+            </ul>
+            <figcaption>Иллюстрации применения</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-layout">
+          <div class="contact-copy">
+            <h2 id="contact-title">Запросить предложение</h2>
+            <p>Укажите тип объекта, площадь и задачу по освещению.</p>
+          </div>
+          <form
+            class="request-form"
+            method="post"
+            aria-labelledby="contact-title"
+            aria-describedby="form-help"
+            data-whatsapp-number=""
+          >
+            <fieldset disabled>
+              <div class="form-field">
+                <label for="request-name">Имя</label>
+                <input id="request-name" name="name" autocomplete="name" maxlength="80" required />
+              </div>
+              <div class="form-field">
+                <label for="request-contact">Телефон или e-mail</label>
+                <input id="request-contact" name="contact" maxlength="120" required />
+              </div>
+              <div class="form-field">
+                <label for="request-object">Описание объекта</label>
+                <textarea id="request-object" name="object" rows="3" maxlength="500" required></textarea>
+              </div>
+              <button class="button" type="submit">
+                <span class="button-label">Проверить заявку</span> <span aria-hidden="true">→</span>
+              </button>
+            </fieldset>
+            <p class="form-note" id="form-help">Предпросмотр формы. Отправка пока недоступна.</p>
+            <p class="form-status" role="status"></p>
+            <noscript><p class="form-note">Для работы формы включите JavaScript.</p></noscript>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-layout">
+        <a class="brand" href="#top">
+          <img src="./assets/logo-symbol.svg" width="24" height="24" alt="" />
+          <span>LIGHT SUPPLY</span>
+        </a>
+        <p>ТОО «Light Supply» · Атырау, Казахстан</p>
+      </div>
+    </footer>
+  </body>
+</html>
