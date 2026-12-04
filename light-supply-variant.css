@@ -560,12 +560,46 @@ figcaption {
   color: var(--amber);
 }
 
-.about-carousel .work-caption .button {
-  pointer-events: auto;
+.about-carousel .work-caption p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 18px);
 }
 
 .about-carousel .works-controls {
-  inset-inline: clamp(8px, 2vw, 28px);
+  inset-inline: 0;
+}
+
+.about-carousel .works-controls::before {
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 auto;
+  height: 72px;
+  transform: translateY(-50%);
+  background: linear-gradient(transparent, #0000002b, transparent);
+  content: "";
+}
+
+.about-carousel .work-arrow {
+  width: clamp(44px, 5vw, 64px);
+  height: 56px;
+  border: 0;
+  background: transparent;
+  color: var(--warm-white);
+}
+
+.about-carousel .work-arrow svg {
+  filter: drop-shadow(0 1px 2px #000b);
+}
+
+.about-carousel .work-arrow:is(:hover, :active) {
+  background: #00000012;
+}
+
+.about-carousel .work-arrow:focus-visible {
+  outline: 2px solid var(--warm-white);
+  outline-offset: -3px;
+  box-shadow: none;
 }
 
 .brands {
@@ -749,15 +783,22 @@ figcaption {
     height: clamp(280px, 82vw, 320px);
   }
 
+  .about-carousel .work-slide::before {
+    background: linear-gradient(0deg, #171b18f0, #171b18b8 48%, #171b1833);
+  }
+
   .about-carousel .work-caption {
     justify-content: flex-end;
+    gap: 10px;
     padding: 16px;
   }
 
   .about-carousel .works-controls {
-    inset: 8px 8px auto;
-    justify-content: flex-end;
-    gap: 8px;
+    inset-block-end: 38%;
+  }
+
+  .about-carousel .work-arrow {
+    height: 48px;
   }
 
   .brands-strip li {
