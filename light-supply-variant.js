@@ -70,7 +70,7 @@ requestForm.addEventListener("submit", async (event) => {
       method: "POST",
       body: new URLSearchParams({ submissionId, name, company, email, object }),
       credentials: "omit",
-      signal: AbortSignal.timeout(7000),
+      signal: AbortSignal.timeout(12000),
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error("Save failed");
     formStatus.textContent = "Заявка сохранена. Открываем WhatsApp…";
