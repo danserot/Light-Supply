@@ -252,22 +252,17 @@ fieldset:disabled .button {
   font-size: clamp(16px, 1.5vw, 19px);
 }
 
-.product-figure,
+.about-carousel,
 .application-figure {
   margin-top: clamp(28px, 4vw, 56px);
 }
 
-.product-figure img,
 .application-card img {
   display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
   background-color: #d6cec0;
-}
-
-.product-figure img {
-  aspect-ratio: 2.4;
 }
 
 .catalog-panel {
@@ -521,6 +516,58 @@ figcaption {
   white-space: nowrap;
 }
 
+.works-carousel.about-carousel {
+  --work-gap: 0px;
+  --work-peek: 0px;
+  margin-inline: calc(12px - var(--edge));
+}
+
+.about-carousel .work-slide img {
+  height: clamp(320px, 38vw, 560px);
+}
+
+.about-carousel .work-slide::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #171b18db, #171b1840);
+  pointer-events: none;
+  content: "";
+}
+
+.about-carousel .work-caption {
+  inset: 0;
+  display: flex;
+  max-width: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px clamp(68px, 9vw, 144px);
+  pointer-events: none;
+}
+
+.about-carousel .work-caption::before {
+  content: none;
+}
+
+.about-carousel .work-caption h3 {
+  font-size: clamp(22px, 4vw, 52px);
+  text-transform: uppercase;
+}
+
+.about-carousel .work-caption h3 span {
+  display: block;
+  color: var(--amber);
+}
+
+.about-carousel .work-caption .button {
+  pointer-events: auto;
+}
+
+.about-carousel .works-controls {
+  inset-inline: clamp(8px, 2vw, 28px);
+}
+
 .brands {
   padding-block: clamp(32px, 4.2vw, 60px);
   border-bottom: 1px solid #ddd8cd;
@@ -694,8 +741,33 @@ figcaption {
     gap: 12px;
   }
 
-  .product-figure img {
-    aspect-ratio: 1.4;
+  .works-carousel.about-carousel {
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .about-carousel .work-slide img {
+    height: clamp(280px, 82vw, 320px);
+  }
+
+  .about-carousel .work-caption {
+    justify-content: flex-end;
+    padding: 16px;
+  }
+
+  .about-carousel .works-controls {
+    inset: 8px 8px auto;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .brands-strip li {
+    flex-basis: calc(100% / 6);
+    min-height: 56px;
+    padding-inline: 8px;
+  }
+
+  .brands-strip img {
+    max-height: 40px;
   }
 
   .footer-layout {
@@ -737,7 +809,19 @@ figcaption {
   }
 
   .brands-strip li {
-    flex-basis: max(132px, calc(100% - 136px));
+    flex-basis: 20%;
+  }
+}
+
+@media (max-width: 399px) {
+  .brands-strip li {
+    flex-basis: 25%;
+  }
+}
+
+@media (max-width: 380px) {
+  .works-controls {
+    inset-block-end: 52%;
   }
 }
 

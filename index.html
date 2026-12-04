@@ -62,16 +62,44 @@
             <h2 id="about-title">О компании</h2>
             <p>ТОО «Light Supply» поставляет светильники Belintegra для коммерческих и промышленных объектов.</p>
           </div>
-          <figure class="product-figure">
-            <img
-              src="./assets/fixture.webp"
-              width="512"
-              height="512"
-              loading="lazy"
-              alt="Крупный план светодиодов и оптики линейного светильника"
-            />
-            <figcaption>Иллюстрация корпуса и оптики светильника</figcaption>
-          </figure>
+          <div class="works-carousel about-carousel" role="group" aria-roledescription="карусель" aria-label="Применение светильников Belintegra">
+            <div class="works-controls" hidden>
+              <button class="work-arrow" type="button" aria-label="Предыдущее фото" aria-controls="about-rail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+              <button class="work-arrow" type="button" aria-label="Следующее фото" aria-controls="about-rail">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </button>
+            </div>
+            <div class="works-rail" id="about-rail" role="group" aria-label="Баннеры Belintegra" tabindex="0">
+              <figure class="work-slide">
+                <img src="./assets/about/industrial.jpg" width="1910" height="420" loading="lazy" alt="" />
+                <figcaption class="work-caption">
+                  <h3><span>Промышленное</span> освещение</h3>
+                  <a class="button" href="#applications">Подробнее</a>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img src="./assets/about/retail.jpg" width="1920" height="500" loading="lazy" alt="" />
+                <figcaption class="work-caption">
+                  <h3><span>Торговое</span> освещение</h3>
+                  <a class="button" href="#applications">Подробнее</a>
+                </figcaption>
+              </figure>
+              <figure class="work-slide">
+                <img src="./assets/about/warehouse.jpg" width="1910" height="420" loading="lazy" alt="" />
+                <figcaption class="work-caption">
+                  <h3><span>Складское</span> освещение</h3>
+                  <a class="button" href="#applications">Подробнее</a>
+                </figcaption>
+              </figure>
+            </div>
+            <p class="works-status" role="status"></p>
+          </div>
         </div>
       </section>
 

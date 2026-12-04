@@ -54,7 +54,7 @@ requestForm.addEventListener("submit", (event) => {
 
 fieldset.disabled = false;
 
-function initializeWorksCarousel(carousel) {
+function initializePhotoCarousel(carousel) {
   const rail = carousel.querySelector(".works-rail");
   const controls = carousel.querySelector(".works-controls");
   const [previous, next] = controls.querySelectorAll("button");
@@ -98,6 +98,7 @@ function initializeWorksCarousel(carousel) {
   function nearestSlide() {
     const origin = center(slides[0]);
     const pitch = center(slides[1]) - origin;
+    if (pitch === 0) return visibleSlide ?? 1;
     const index = Math.round((center(rail) - origin) / pitch);
     return Math.max(0, Math.min(lastProject + 1, index));
   }
@@ -178,6 +179,7 @@ function initializeWorksCarousel(carousel) {
     const project = projectIndex(visibleSlide);
     centerSlide(project);
     showSlide(project);
+    announce(project);
   });
 
   showSlide(1);
@@ -187,8 +189,7 @@ function initializeWorksCarousel(carousel) {
   controls.hidden = false;
 }
 
-const worksCarousel = document.querySelector(".works-carousel");
-if (worksCarousel) initializeWorksCarousel(worksCarousel);
+document.querySelectorAll(".works-carousel").forEach(initializePhotoCarousel);
 
 function initializeBrandsCarousel(rail) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

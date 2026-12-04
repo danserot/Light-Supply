@@ -2,6 +2,16 @@
 
 Фото и логотипы из каруселей на [главной странице Belintegra](https://www.belintegra.by/). Страницы объектов проверены по [портфолио производителя](https://www.belintegra.by/portfolio/).
 
+## О компании
+
+Баннеры об освещении из верхней карусели главной страницы Belintegra, в порядке показа на Light Supply.
+
+| Слайд | Локальный файл | Оригинал |
+| --- | --- | --- |
+| Промышленное освещение | `assets/about/industrial.jpg` | [JPG](https://www.belintegra.by/assets/cache/images/banner/banner_prom-1920x500-0a6.jpg) |
+| Торговое освещение | `assets/about/retail.jpg` | [JPG](https://www.belintegra.by/assets/cache/images/banner/banner_torg-1920x500-b8e.jpg) |
+| Складское освещение | `assets/about/warehouse.jpg` | [JPG](https://www.belintegra.by/assets/cache/images/banner/banner_storage-1920x500-396.jpg) |
+
 ## Работы
 
 В таблице указаны исходные файлы кадров, которые показаны на главной. На Light Supply первыми показаны MADCAR.BY и Magnum в ТРЦ «Хан Шатыр».
