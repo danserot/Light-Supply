@@ -40,7 +40,7 @@ function doPost(event) {
   const object = (params.object || "").trim();
   const id = params.submissionId || "";
   if (!name || name.length > 80 || !object || object.length > 500 ||
-      company.length > 120 || email.length > 254 || (email && !/^[^\s@]+@[^\s@]+$/.test(email)) ||
+      !company || company.length > 120 || email.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(email) ||
       !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id)) {
     return leadResponse(false);
   }

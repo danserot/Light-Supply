@@ -6,16 +6,25 @@
     <meta name="theme-color" content="#222621" />
     <meta
       name="description"
-      content="Light Supply поставляет светильники Belintegra для офисов, магазинов, складов и производственных объектов. Каталог и запрос предложения. Атырау, Казахстан."
+      content="Light Supply поставляет светильники Belintegra по всему Казахстану. Освещение для офисов, магазинов, складов и производственных объектов."
     />
-    <title>Поставка светильников Belintegra в Атырау — Light Supply</title>
+    <title>Поставка светильников Belintegra по Казахстану — Light Supply</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_KZ" />
+    <meta property="og:site_name" content="Light Supply" />
+    <meta property="og:title" content="Light Supply — светильники Belintegra по всему Казахстану" />
+    <meta property="og:description" content="Поставляем светильники Belintegra для офисов, магазинов, складов и производственных объектов по всему Казахстану." />
+    <meta property="og:url" content="https://lightsupply.kz/" />
+    <meta property="og:image" content="https://lightsupply.kz/assets/hero.jpg" />
+    <meta property="og:image:width" content="1586" />
+    <meta property="og:image:height" content="992" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Light Supply",
         "legalName": "ТОО «Light Supply»",
-        "description": "Поставка светильников Belintegra для коммерческих и промышленных объектов.",
+        "description": "Поставка светильников Belintegra по всему Казахстану для коммерческих и промышленных объектов.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Атырау",
@@ -32,8 +41,21 @@
     />
     <link rel="stylesheet" href="./light-supply-variant.css" />
     <script src="./light-supply-variant.js" defer></script>
+    <!-- Yandex.Metrika counter -->
+    <script>
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j=0;j<document.scripts.length;j++) {if (document.scripts[j].src===r) return;}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+      })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114879176','ym');
+
+      ym(114879176,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    </script>
+    <!-- /Yandex.Metrika counter -->
   </head>
   <body>
+    <noscript><div><img src="https://mc.yandex.ru/watch/114879176" style="position:absolute;left:-9999px" alt="" /></div></noscript>
     <a class="skip-link" href="#main">К содержанию</a>
     <header class="site-header" id="top">
       <div class="wrap header-layout">
@@ -524,7 +546,7 @@
             <p>Укажите тип объекта, площадь и задачу по освещению.</p>
           </div>
           <form
-            class="request-form"
+            class="request-form ym-hide-content ym-disable-submit"
             method="post"
             aria-labelledby="contact-title"
             aria-describedby="form-help"
@@ -534,19 +556,19 @@
             <fieldset disabled>
               <div class="form-field">
                 <label for="request-name">Имя</label>
-                <input id="request-name" name="name" autocomplete="name" maxlength="80" required />
+                <input class="ym-disable-keys" id="request-name" name="name" autocomplete="name" maxlength="80" required />
               </div>
               <div class="form-field">
-                <label for="request-company">Название компании (необязательно)</label>
-                <input id="request-company" name="company" autocomplete="organization" maxlength="120" />
+                <label for="request-company">Название компании</label>
+                <input class="ym-disable-keys" id="request-company" name="company" autocomplete="organization" maxlength="120" required />
               </div>
               <div class="form-field">
-                <label for="request-email">E-mail (необязательно)</label>
-                <input id="request-email" name="email" type="email" autocomplete="email" maxlength="254" />
+                <label for="request-email">E-mail</label>
+                <input class="ym-disable-keys" id="request-email" name="email" type="email" autocomplete="email" maxlength="254" required />
               </div>
               <div class="form-field">
                 <label for="request-object">Описание объекта</label>
-                <textarea id="request-object" name="object" rows="3" maxlength="500" required></textarea>
+                <textarea class="ym-disable-keys" id="request-object" name="object" rows="3" maxlength="500" required></textarea>
               </div>
               <button class="button" type="submit">
                 <span class="button-label">Проверить заявку</span> <span aria-hidden="true">→</span>
@@ -554,7 +576,7 @@
             </fieldset>
             <p class="form-note" id="form-help">Предпросмотр формы. Отправка пока недоступна.</p>
             <p class="form-status" role="status"></p>
-            <a class="text-link" id="whatsapp-fallback" hidden>Продолжить в WhatsApp</a>
+            <a class="text-link ym-disable-tracklink" id="whatsapp-fallback" hidden>Продолжить в WhatsApp</a>
             <noscript><p class="form-note">Для работы формы включите JavaScript.</p></noscript>
           </form>
         </div>

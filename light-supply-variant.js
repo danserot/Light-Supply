@@ -36,6 +36,7 @@ requestForm.addEventListener("submit", async (event) => {
   const object = objectField.value.trim();
 
   nameField.setCustomValidity(name ? "" : "Укажите имя.");
+  companyField.setCustomValidity(company ? "" : "Укажите название компании.");
   objectField.setCustomValidity(object ? "" : "Опишите объект.");
   if (!requestForm.reportValidity()) return;
 
@@ -48,7 +49,7 @@ requestForm.addEventListener("submit", async (event) => {
     "Здравствуйте! Пишу с сайта Light Supply. Хотелось бы получить предложение по освещению для моего объекта.",
     "",
     `Имя: ${name}`,
-    ...(company ? [`Компания: ${company}`] : []),
+    `Компания: ${company}`,
     `Описание объекта: ${object}`,
   ].join("\n");
 
