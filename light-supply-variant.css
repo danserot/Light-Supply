@@ -389,8 +389,81 @@ figcaption {
   font-size: 15px;
 }
 
+.application-card h3 a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.application-card h3 a:hover {
+  color: var(--focus-color);
+}
+
 .application-figure figcaption {
   margin-top: 24px;
+}
+
+.solution-page .site-header {
+  position: static;
+  background: var(--graphite);
+}
+
+.solution-intro {
+  padding-block: clamp(32px, 5vw, 72px);
+  background: var(--limestone);
+}
+
+.solution-breadcrumb {
+  margin-bottom: 24px;
+  color: var(--ink-muted);
+}
+
+.solution-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.solution-intro h1 {
+  max-width: 16ch;
+  font-size: clamp(32px, 4.5vw, 62px);
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.solution-intro p,
+.solution-content p {
+  max-width: 52ch;
+  margin-top: 16px;
+  color: var(--ink-muted);
+}
+
+.solution-intro .button,
+.solution-content .text-link {
+  margin-top: 18px;
+}
+
+.solution-layout img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.solution-content ul {
+  max-width: 52ch;
+  margin: 16px 0 0;
+  padding-inline-start: 1.25em;
+  color: var(--ink-muted);
+}
+
+.solution-content li + li {
+  margin-top: 8px;
+}
+
+.solution-footer .footer-bottom {
+  border-top: 0;
 }
 
 .works {
@@ -828,6 +901,12 @@ figcaption {
   .contact-copy p {
     font-size: 0.875rem;
     line-height: 1.45;
+  }
+
+  .solution-intro p,
+  .solution-content p,
+  .solution-content ul {
+    font-size: 0.875rem;
   }
 
   .company-stats-grid li,
