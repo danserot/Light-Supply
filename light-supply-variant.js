@@ -286,3 +286,34 @@ function initializeBrandsCarousel(rail) {
 
 const brandsStrip = document.querySelector(".brands-strip");
 if (brandsStrip) initializeBrandsCarousel(brandsStrip);
+
+function initializeCompanyStats(grid) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+  const formatter = new Intl.NumberFormat("ru-RU");
+  const counters = [...grid.querySelectorAll("[data-count]")].map((element) => {
+    const end = Number(element.dataset.count);
+    return { element, start: Math.floor(end * 0.9), end };
+  });
+  const duration = 1000;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.2) return;
+    observer.disconnect();
+
+    const started = performance.now();
+    function tick(now) {
+      const progress = reducedMotion.matches ? 1 : Math.min((now - started) / duration, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      for (const { element, start, end } of counters) {
+        element.textContent = formatter.format(Math.floor(start + (end - start) * eased));
+      }
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    tick(started);
+  }, { threshold: 0.2 });
+  observer.observe(grid);
+}
+
+const companyStats = document.querySelector(".company-stats-grid");
+if (companyStats) initializeCompanyStats(companyStats);
