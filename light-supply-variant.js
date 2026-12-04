@@ -3,7 +3,6 @@ const fieldset = requestForm.querySelector("fieldset");
 const formHelp = requestForm.querySelector("#form-help");
 const formStatus = requestForm.querySelector(".form-status");
 const nameField = requestForm.elements.namedItem("name");
-const contactField = requestForm.elements.namedItem("contact");
 const objectField = requestForm.elements.namedItem("object");
 
 const whatsappNumber = requestForm.dataset.whatsappNumber.trim();
@@ -11,7 +10,7 @@ const hasWhatsApp = /^[1-9]\d{6,14}$/.test(whatsappNumber);
 
 if (hasWhatsApp) {
   requestForm.querySelector(".button-label").textContent = "Открыть WhatsApp";
-  formHelp.textContent = "Сообщение будет готово к отправке в чате WhatsApp.";
+  formHelp.textContent = "Имя и описание объекта автоматически добавятся в сообщение WhatsApp. В чате нажмите «Отправить».";
 }
 
 requestForm.addEventListener("input", (event) => {
@@ -23,16 +22,9 @@ requestForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = nameField.value.trim();
-  const contact = contactField.value.trim();
   const object = objectField.value.trim();
-  const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-  const phoneDigits = contact.replace(/\D/g, "");
-  const looksLikePhone = /^\+?[\d ().-]+$/.test(contact) && /^\d{7,15}$/.test(phoneDigits);
 
   nameField.setCustomValidity(name ? "" : "Укажите имя.");
-  contactField.setCustomValidity(
-    looksLikeEmail || looksLikePhone ? "" : "Укажите телефон или e-mail.",
-  );
   objectField.setCustomValidity(object ? "" : "Опишите объект.");
   if (!requestForm.reportValidity()) return;
 
@@ -42,10 +34,9 @@ requestForm.addEventListener("submit", (event) => {
   }
 
   const message = [
-    "Здравствуйте! Хочу запросить предложение на светильники Belintegra.",
+    "Здравствуйте! Пишу с сайта Light Supply. Хотелось бы получить предложение по освещению для моего объекта.",
     "",
     `Имя: ${name}`,
-    `Контакт: ${contact}`,
     `Описание объекта: ${object}`,
   ].join("\n");
 
