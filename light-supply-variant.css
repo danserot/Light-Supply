@@ -643,16 +643,10 @@ figcaption {
   border-bottom: 1px solid #ddd8cd;
 }
 
-.brands h2 {
-  font-size: clamp(17px, 2vw, 22px);
-  font-weight: 550;
-  line-height: 1.2;
-}
-
 .brands-strip {
   display: flex;
   align-items: center;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 0;
   overflow-x: auto;
   list-style: none;
