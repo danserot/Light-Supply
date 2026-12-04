@@ -6,9 +6,23 @@
     <meta name="theme-color" content="#222621" />
     <meta
       name="description"
-      content="Light Supply, Атырау. Поставка светильников Belintegra для офисов, магазинов, складов и производственных объектов."
+      content="Light Supply поставляет светильники Belintegra для офисов, магазинов, складов и производственных объектов. Каталог и запрос предложения. Атырау, Казахстан."
     />
-    <title>Light Supply — поставка светильников Belintegra</title>
+    <title>Поставка светильников Belintegra в Атырау — Light Supply</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Light Supply",
+        "legalName": "ТОО «Light Supply»",
+        "description": "Поставка светильников Belintegra для коммерческих и промышленных объектов.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Атырау",
+          "addressCountry": "KZ"
+        }
+      }
+    </script>
     <link rel="icon" href="./assets/logo-symbol.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +41,7 @@
           <img src="./assets/logo-symbol-light.svg" width="30" height="30" alt="" />
           <span>LIGHT SUPPLY</span>
         </a>
-        <nav aria-label="Разделы сайта">
+        <nav aria-label="Основная навигация">
           <ul class="nav-list">
             <li><a href="#about">О компании</a></li>
             <li><a href="#applications">Применение</a></li>
@@ -197,12 +211,12 @@
               <h2 id="catalog-title">Каталог светильников Belintegra</h2>
               <p>Модели, технические характеристики и варианты установки.</p>
               <div class="catalog-actions">
-                <a class="button" href="./assets/BELINTEGRA_Lighting.pdf" target="_blank" rel="noopener">
+                <a class="button" href="./assets/BELINTEGRA_Lighting.pdf" target="_blank" rel="noopener" aria-describedby="catalog-file-info">
                   Открыть каталог <span aria-hidden="true">↗</span>
                 </a>
-                <a class="catalog-download" href="./assets/BELINTEGRA_Lighting.pdf" download>Скачать PDF</a>
+                <a class="catalog-download" href="./assets/BELINTEGRA_Lighting.pdf" download aria-describedby="catalog-file-info">Скачать PDF</a>
               </div>
-              <p class="catalog-file-info">PDF · 21 МБ</p>
+              <p class="catalog-file-info" id="catalog-file-info">PDF · 21 МБ</p>
             </div>
             <img
               class="catalog-cover"
@@ -218,7 +232,7 @@
 
       <section class="works section" id="works" aria-labelledby="works-title">
         <div class="wrap">
-          <h2 id="works-title">Работы</h2>
+          <h2 id="works-title">Работы Belintegra</h2>
           <div class="works-carousel" role="group" aria-roledescription="карусель" aria-labelledby="works-title">
             <div class="works-controls" hidden>
               <button class="work-arrow" type="button" aria-label="Предыдущий проект" aria-controls="works-rail">
@@ -435,8 +449,8 @@
         </div>
       </section>
 
-      <section class="brands" id="brands" aria-label="Партнёры">
-        <ul class="brands-strip" id="brands-strip" role="list" aria-label="Логотипы партнёров" tabindex="0">
+      <section class="brands" id="brands" aria-label="Бренды из материалов Belintegra">
+        <ul class="brands-strip" id="brands-strip" role="list" aria-label="Логотипы брендов" tabindex="0">
           <li><img src="./assets/brands/5_element.png" width="99" height="60" loading="lazy" alt="5 элемент" /></li>
           <li><img src="./assets/brands/alians.png" width="207" height="60" loading="lazy" alt="Альянс Кабель" /></li>
           <li><img src="./assets/brands/almi.png" width="125" height="60" loading="lazy" alt="АЛМИ" /></li>
@@ -538,12 +552,37 @@
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-layout">
-        <a class="brand" href="#top">
-          <img src="./assets/logo-symbol.svg" width="24" height="24" alt="" />
-          <span>LIGHT SUPPLY</span>
-        </a>
-        <p>ТОО «Light Supply» · Атырау, Казахстан</p>
+      <div class="wrap">
+        <div class="footer-layout">
+          <div class="footer-company">
+            <a class="brand" href="#top">
+              <img src="./assets/logo-symbol-light.svg" width="30" height="30" alt="" />
+              <span>LIGHT SUPPLY</span>
+            </a>
+            <p>Поставляем светильники Belintegra для коммерческих и промышленных объектов.</p>
+          </div>
+
+          <nav aria-labelledby="footer-nav-title">
+            <h2 id="footer-nav-title">Разделы сайта</h2>
+            <ul class="footer-links" role="list">
+              <li><a href="#about">О компании</a></li>
+              <li><a href="#applications">Где применяют</a></li>
+              <li><a href="#catalog">Каталог светильников</a></li>
+              <li><a href="#works">Работы Belintegra</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer-contact">
+            <h2>Связаться с нами</h2>
+            <p>Расскажите о вашем объекте, чтобы запросить предложение по освещению.</p>
+            <a class="button" href="#contact">Заполнить заявку</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>ТОО «Light Supply» · Атырау, Казахстан</p>
+          <a class="footer-top-link" href="#top">Наверх</a>
+        </div>
       </div>
     </footer>
   </body>

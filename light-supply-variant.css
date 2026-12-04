@@ -749,24 +749,99 @@ figcaption {
 }
 
 .site-footer {
-  border-top: 1px solid #ddd8cd;
-  color: var(--ink-muted);
+  --focus-color: var(--amber);
+  background: var(--graphite);
+  color: var(--warm-white);
   font-size: 14px;
 }
 
 .footer-layout {
-  display: flex;
-  min-height: 80px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(32px, 5vw, 64px);
 }
 
-.site-footer .brand {
-  color: var(--graphite);
+.footer-layout h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer-company p,
+.footer-contact p,
+.footer-bottom p {
+  max-width: 34ch;
+  color: #d4d0c5;
+}
+
+.footer-company p {
+  margin-top: 8px;
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a,
+.footer-top-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.footer-links a:hover,
+.footer-top-link:hover {
+  color: var(--amber);
+  text-decoration: underline;
+}
+
+.footer-contact .button {
+  margin-top: 16px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding-block: 12px;
+  border-top: 1px solid #faf8f240;
 }
 
 @media (max-width: 700px) {
+  .hero-copy,
+  .section-intro p,
+  .about-carousel .work-caption p,
+  .application-card p,
+  .catalog-copy p,
+  .contact-copy p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .company-stats-grid li,
+  .form-note,
+  .form-status,
+  .footer-layout p,
+  .footer-bottom p {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .application-figure figcaption,
+  .catalog-copy .catalog-file-info,
+  .works .work-caption p {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
   .company-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -846,12 +921,19 @@ figcaption {
   }
 
   .footer-layout {
-    flex-wrap: wrap;
-    padding-block: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-company {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 520px) {
+  .footer-layout {
+    grid-template-columns: 1fr;
+  }
+
   .nav-list {
     column-gap: 12px;
   }

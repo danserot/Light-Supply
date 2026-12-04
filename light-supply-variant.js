@@ -296,7 +296,7 @@ function initializeCompanyStats(grid) {
     const end = Number(element.dataset.count);
     return { element, start: Math.floor(end * 0.9), end };
   });
-  const duration = 1000;
+  const duration = 2200;
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio < 0.2) return;
     observer.disconnect();
@@ -304,7 +304,7 @@ function initializeCompanyStats(grid) {
     const started = performance.now();
     function tick(now) {
       const progress = reducedMotion.matches ? 1 : Math.min((now - started) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
+      const eased = 1 - (1 - progress) ** 2;
       for (const { element, start, end } of counters) {
         element.textContent = formatter.format(Math.floor(start + (end - start) * eased));
       }
