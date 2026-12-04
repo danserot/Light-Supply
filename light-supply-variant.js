@@ -2,26 +2,37 @@ const requestForm = document.querySelector(".request-form");
 const fieldset = requestForm.querySelector("fieldset");
 const formHelp = requestForm.querySelector("#form-help");
 const formStatus = requestForm.querySelector(".form-status");
+const whatsappFallback = requestForm.querySelector("#whatsapp-fallback");
 const nameField = requestForm.elements.namedItem("name");
+const companyField = requestForm.elements.namedItem("company");
+const emailField = requestForm.elements.namedItem("email");
 const objectField = requestForm.elements.namedItem("object");
 
 const whatsappNumber = requestForm.dataset.whatsappNumber.trim();
 const hasWhatsApp = /^[1-9]\d{6,14}$/.test(whatsappNumber);
+const sheetsEndpoint = requestForm.dataset.sheetsEndpoint.trim();
+let submissionId = null;
+let saving = false;
 
 if (hasWhatsApp) {
   requestForm.querySelector(".button-label").textContent = "Открыть WhatsApp";
-  formHelp.textContent = "Имя и описание объекта автоматически добавятся в сообщение WhatsApp. В чате нажмите «Отправить».";
+  formHelp.textContent = "Имя, компания и описание объекта добавятся в сообщение WhatsApp. В чате нажмите «Отправить».";
 }
 
 requestForm.addEventListener("input", (event) => {
   event.target.setCustomValidity("");
   formStatus.textContent = "";
+  whatsappFallback.hidden = true;
+  submissionId = null;
 });
 
-requestForm.addEventListener("submit", (event) => {
+requestForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (saving) return;
 
   const name = nameField.value.trim();
+  const company = companyField.value.trim();
+  const email = emailField.value.trim();
   const object = objectField.value.trim();
 
   nameField.setCustomValidity(name ? "" : "Укажите имя.");
@@ -37,10 +48,40 @@ requestForm.addEventListener("submit", (event) => {
     "Здравствуйте! Пишу с сайта Light Supply. Хотелось бы получить предложение по освещению для моего объекта.",
     "",
     `Имя: ${name}`,
+    ...(company ? [`Компания: ${company}`] : []),
     `Описание объекта: ${object}`,
   ].join("\n");
 
-  window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  if (!sheetsEndpoint) {
+    window.location.assign(whatsappUrl);
+    return;
+  }
+
+  submissionId ??= crypto.randomUUID();
+  saving = true;
+  fieldset.disabled = true;
+  whatsappFallback.hidden = true;
+  formStatus.textContent = "Сохраняем заявку…";
+
+  try {
+    const response = await fetch(sheetsEndpoint, {
+      method: "POST",
+      body: new URLSearchParams({ submissionId, name, company, email, object }),
+      credentials: "omit",
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!response.ok || (await response.json()).ok !== true) throw new Error("Save failed");
+    formStatus.textContent = "Заявка сохранена. Открываем WhatsApp…";
+    window.location.assign(whatsappUrl);
+  } catch {
+    formStatus.textContent = "Не удалось подтвердить запись заявки. Повторите попытку или продолжите в WhatsApp.";
+    whatsappFallback.href = whatsappUrl;
+    whatsappFallback.hidden = false;
+  } finally {
+    saving = false;
+    fieldset.disabled = false;
+  }
 });
 
 fieldset.disabled = false;

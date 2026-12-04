@@ -529,11 +529,20 @@
             aria-labelledby="contact-title"
             aria-describedby="form-help"
             data-whatsapp-number="77019920118"
+            data-sheets-endpoint=""
           >
             <fieldset disabled>
               <div class="form-field">
                 <label for="request-name">Имя</label>
                 <input id="request-name" name="name" autocomplete="name" maxlength="80" required />
+              </div>
+              <div class="form-field">
+                <label for="request-company">Название компании (необязательно)</label>
+                <input id="request-company" name="company" autocomplete="organization" maxlength="120" />
+              </div>
+              <div class="form-field">
+                <label for="request-email">E-mail (необязательно)</label>
+                <input id="request-email" name="email" type="email" autocomplete="email" maxlength="254" />
               </div>
               <div class="form-field">
                 <label for="request-object">Описание объекта</label>
@@ -545,6 +554,7 @@
             </fieldset>
             <p class="form-note" id="form-help">Предпросмотр формы. Отправка пока недоступна.</p>
             <p class="form-status" role="status"></p>
+            <a class="text-link" id="whatsapp-fallback" hidden>Продолжить в WhatsApp</a>
             <noscript><p class="form-note">Для работы формы включите JavaScript.</p></noscript>
           </form>
         </div>
